@@ -1,0 +1,98 @@
+body {
+    background-color: #121212;
+    color: #E0E0E0;
+    font-family: 'Inter', sans-serif;
+    padding: 2rem;
+    margin: 0;
+  }
+  
+  textarea {
+    width: 100%;
+    font-size: 1em;
+    padding: 10px;
+    background-color: #1e1e1e;
+    color: #E0E0E0;
+    border: 1px solid #333;
+    border-radius: 4px;
+  }
+  
+  button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 1em;
+    background: #1976d2;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+  
+  button:hover {
+    background: #1565c0;
+  }
+  
+  .card, .concept-card {
+    background: #1e1e1e;
+    margin-top: 1em;
+    padding: 1em;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(144, 202, 249, 0.08);
+    border-left: 5px solid #90caf9;
+  }
+  
+  .card h3, .concept-card h3 {
+    margin: 0;
+    cursor: pointer;
+    color: #82b1ff;
+  }
+  
+  .card-content {
+    display: none;
+    margin-top: 0.5em;
+  }
+  
+  a {
+    color: #90caf9;
+    text-decoration: none;
+  }
+  
+  .loading {
+    display: none;
+    margin-top: 1em;
+    font-style: italic;
+  }
+  
+  h1, h2 {
+    color: #90caf9;
+  }
+  
+  .back-button {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #1976d2;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+  }
+  
+  .back-button:hover {
+    background-color: #1565c0;
+  }
+  
+  footer {
+    margin-top: 3rem;
+    font-size: 0.9rem;
+    color: #888;
+    text-align: center;
+  }
+  
+  #results .analogy {
+    margin-top: 20px;
+    font-style: italic;
+    background-color: #1e1e1e;
+    border-left: 3px solid #82b1ff;
+    padding: 10px;
+}

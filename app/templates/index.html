@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Physics Concept Analyzer</title>
+
+    <!-- Security: reduce referrer leakage.
+         X-Content-Type-Options and X-Frame-Options are deliberately NOT set as
+         meta tags here: browsers ignore them outside real HTTP headers. Both are
+         sent by set_secure_headers() in app/__init__.py, along with the CSP. -->
+    <meta name="referrer" content="no-referrer">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+
+    <!-- Main JS logic -->
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <h1>Physics Concept Analyzer</h1>
+
+    <button type="button" id="mic-btn">🎤 Speak your problem</button>
+
+    <label for="problem_input" style="display:block; font-weight:600; margin:12px 0 6px;">Paste your problem</label>
+    <textarea id="problem_input" rows="6" placeholder="Paste the full problem statement, including all subparts (a), (b), (c)..."></textarea><br>
+
+    <div style="margin: 12px 0;">
+        <label for="subject_select" style="font-weight:600; display:block; margin-bottom:6px;">Select Subject:</label>
+        <select id="subject_select" style="width: 100%; padding: 10px; border-radius: 4px; background: #1e1e1e; color: #E0E0E0; border: 1px solid #333; font-size: 1em;">
+            <option value="mechanics">Intro to Mechanics</option>
+            <option value="computational_physics">Computational Physics</option>
+        </select>
+    </div>
+
+    <!-- Optional file upload (image/PDF) -->
+    <div id="file-upload-block" style="margin: 12px 0;">
+        <label for="problem_file" style="display:block; font-weight:600; margin-bottom:6px;">Attach figure or PDF (optional)</label>
+        <input id="problem_file" name="problem_file" type="file" accept=".png,.jpg,.jpeg,.gif,.pdf" style="display:none;">
+        <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload file by clicking or dragging"
+             style="border:2px dashed #888; border-radius:8px; padding:16px; text-align:center; cursor:pointer;">
+            <div>Drag &amp; drop a file here, or <span style="text-decoration:underline;">click to browse</span></div>
+            <div style="font-size:12px; color:#888; margin-top:4px;">PDF (with selectable text) or an image of a figure &middot; Max 10 MB</div>
+            <div style="font-size:12px; color:#888; margin-top:2px;">If you attach an image, also paste the problem text above.</div>
+        </div>
+
+        <div id="preview" style="display:none; margin-top:10px;">
+            <strong>Preview:</strong>
+            <div id="preview-content" style="margin-top:6px;"></div>
+        </div>
+    </div>
+
+    <button id="analyze-btn">Analyze with AI</button>
+
+    <div id="loading" role="status" aria-live="polite" style="display: none;">Analyzing problem, please wait...</div>
+    <div id="results" aria-live="polite"></div>
+
+    <footer style="margin-top: 40px; font-size: 14px; color: #888;">
+        Powered by Gemini &middot; Designed by Shivam Kamboj &middot; UC Merced
+    </footer>
+</body>
+</html>
